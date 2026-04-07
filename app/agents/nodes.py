@@ -1,5 +1,5 @@
 from app.agents.state import AgentState
-
+from app.core.model import model
 
 def read_email(state: AgentState):
     return {'email_content': state['email_content']}
@@ -22,3 +22,9 @@ def search_manual(state: AgentState):
 def escalate_to_human(state: AgentState):
     print('3-B 진입... 상담원 이관합니다.')
     return
+
+
+def write_reply(state: AgentState):
+    email = state['email_content']
+    response = model.invoke(email)
+    return {'response': response}
